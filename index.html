@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solucionador de Programación Lineal - 2 Variables</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Solucionador de Programación Lineal</h1>
+            <p>Resuelve problemas de programación lineal con 2 variables</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <h2>Datos del Problema</h2>
+                
+                <!-- Función Objetivo -->
+                <div class="section">
+                    <h3>Función Objetivo</h3>
+                    <div class="objective-function">
+                        <select id="optimization-type">
+                            <option value="max">Maximizar</option>
+                            <option value="min">Minimizar</option>
+                        </select>
+                        <span>Z = </span>
+                        <input type="number" id="c1" placeholder="c₁" value="3" step="any">
+                        <span>x₁ + </span>
+                        <input type="number" id="c2" placeholder="c₂" value="2" step="any">
+                        <span>x₂</span>
+                    </div>
+                </div>
+
+                <!-- Restricciones -->
+                <div class="section">
+                    <h3>Restricciones</h3>
+                    <div id="constraints-container">
+                        <div class="constraint">
+                            <input type="number" class="a1" placeholder="a₁" value="1" step="any">
+                            <span>x₁ + </span>
+                            <input type="number" class="a2" placeholder="a₂" value="1" step="any">
+                            <span>x₂ </span>
+                            <select class="inequality">
+                                <option value="<=">&le;</option>
+                                <option value=">=">&ge;</option>
+                                <option value="=">=</option>
+                            </select>
+                            <input type="number" class="b" placeholder="b" value="8" step="any">
+                            <button type="button" class="remove-constraint" onclick="removeConstraint(this)">✕</button>
+                        </div>
+                        <div class="constraint">
+                            <input type="number" class="a1" placeholder="a₁" value="2" step="any">
+                            <span>x₁ + </span>
+                            <input type="number" class="a2" placeholder="a₂" value="1" step="any">
+                            <span>x₂ </span>
+                            <select class="inequality">
+                                <option value="<=">&le;</option>
+                                <option value=">=">&ge;</option>
+                                <option value="=">=</option>
+                            </select>
+                            <input type="number" class="b" placeholder="b" value="10" step="any">
+                            <button type="button" class="remove-constraint" onclick="removeConstraint(this)">✕</button>
+                        </div>
+                        <div class="constraint">
+                            <input type="number" class="a1" placeholder="a₁" value="1" step="any">
+                            <span>x₁ + </span>
+                            <input type="number" class="a2" placeholder="a₂" value="0" step="any">
+                            <span>x₂ </span>
+                            <select class="inequality">
+                                <option value="<=">&le;</option>
+                                <option value=">=" selected>&ge;</option>
+                                <option value="=">=</option>
+                            </select>
+                            <input type="number" class="b" placeholder="b" value="0" step="any">
+                            <button type="button" class="remove-constraint" onclick="removeConstraint(this)">✕</button>
+                        </div>
+                        <div class="constraint">
+                            <input type="number" class="a1" placeholder="a₁" value="0" step="any">
+                            <span>x₁ + </span>
+                            <input type="number" class="a2" placeholder="a₂" value="1" step="any">
+                            <span>x₂ </span>
+                            <select class="inequality">
+                                <option value="<=">&le;</option>
+                                <option value=">=" selected>&ge;</option>
+                                <option value="=">=</option>
+                            </select>
+                            <input type="number" class="b" placeholder="b" value="0" step="any">
+                            <button type="button" class="remove-constraint" onclick="removeConstraint(this)">✕</button>
+                        </div>
+                    </div>
+                    <button type="button" id="add-constraint" onclick="addConstraint()">+ Agregar Restricción</button>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="action-buttons">
+                    <button type="button" id="solve-button" onclick="solve()">Resolver</button>
+                    <button type="button" id="clear-button" onclick="clearAll()">Limpiar</button>
+                    <button type="button" id="example-button" onclick="loadExample()">Cargar Ejemplo</button>
+                </div>
+            </div>
+
+            <div class="output-section">
+                <h2>Resultados</h2>
+                
+                <!-- Gráfico -->
+                <div class="chart-container">
+                    <canvas id="chart"></canvas>
+                </div>
+
+                <!-- Resultados numéricos -->
+                <div id="results" class="results">
+                    <p>Ingresa los datos del problema y presiona "Resolver" para ver los resultados.</p>
+                </div>
+
+                <!-- Puntos de corte -->
+                <div id="intersection-points" class="intersection-points">
+                    <h3>Puntos de Corte</h3>
+                    <div id="intersections-list"></div>
+                </div>
+
+                <!-- Vértices -->
+                <div id="vertices" class="vertices">
+                    <h3>Vértices de la Región Factible</h3>
+                    <div id="vertices-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
